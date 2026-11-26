@@ -4,6 +4,7 @@ tags: [machine-learning, supervised-learning, classification, regression, algori
 created: 2026-11-26
 type: algorithm-note
 prev: "[[Naive Bayes]]"
+next: "[[Random Forest]]"
 ---
 
 # Decision Tree

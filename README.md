@@ -17,6 +17,7 @@ Every lesson answers three questions in the same order:
 | 3 | [K-Nearest Neighbors](K-Nearest%20Neighbors.md) | Classification and regression | Measure the distance to every stored example, take the k nearest, and let them vote or average. |
 | 4 | [Naive Bayes](Naive%20Bayes.md) | Classification | Multiply the class prior by each feature's likelihood (Bayes' theorem plus an independence assumption), and train by counting. |
 | 5 | [Decision Tree](Decision%20Tree.md) | Classification and regression | Ask the yes/no question with the biggest impurity drop (entropy or Gini), split the data, and repeat on each branch until the groups are pure. |
+| 6 | [Random Forest](Random%20Forest.md) | Classification and regression | Grow many decision trees on random samples of the rows and random subsets of the features, then let them vote (or average) so the odd mistakes cancel out. |
 
 More algorithms will be added over time.
 
