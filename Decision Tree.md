@@ -138,6 +138,10 @@ $$G(S) = 1 - \sum_{k} p_k^2$$
 
 Both are **0 for pure** groups and **largest at 50/50** (maximum 1 for entropy, 0.5 for Gini, with two classes). With three equal classes the entropy maximum is $\log_2 3 = 1.585$.
 
+The curves show both measures for two classes. The root (9 Yes / 5 No) sits near the top of each curve, because it is quite mixed.
+
+![[dt-01-impurity-curves.png]]
+
 **The root, by hand** (9 Yes, 5 No):
 
 $$H = -\tfrac{9}{14}\log_2\tfrac{9}{14} - \tfrac{5}{14}\log_2\tfrac{5}{14} = 0.4098 + 0.5305 = \mathbf{0.940}$$
@@ -173,6 +177,8 @@ Impurity before: $H = 0.940$.
 | Temperature | Hot 2/2 (1.0), Mild 4/2 (0.918), Cool 3/1 (0.811) | $\tfrac{4}{14}(1.0) + \tfrac{6}{14}(0.918) + \tfrac{4}{14}(0.811) = 0.911$ | 0.029 |
 
 The largest gain is **Outlook**, so it becomes the root question.
+
+![[dt-02-root-gains.png]]
 
 > [!check] Same winner with Gini
 > Gini before: $0.459$. Drops: Outlook **0.116**, Humidity 0.092, Wind 0.031, Temperature 0.019. Entropy and Gini rank the questions in the same order here.
@@ -245,6 +251,10 @@ Outlook?
       ├── Weak   → Yes
       └── Strong → No
 ```
+
+The same tree, drawn with the entropy at each question and the number of training days in each leaf:
+
+![[dt-03-finished-tree.png]]
 
 **Check on the training data:** D1 No ✓, D2 No ✓, D3 Yes ✓, D4 Yes ✓, D5 Yes ✓, D6 No ✓, D7 Yes ✓, D8 No ✓, D9 Yes ✓, D10 Yes ✓, D11 Yes ✓, D12 Yes ✓, D13 Yes ✓, D14 No ✓. **14 of 14 correct.**
 
@@ -384,6 +394,10 @@ The depth-3 tree also tells us which measurements it used: `worst radius` (impor
 A tree grown until every leaf is pure memorizes noise (section 5: train 1.000, test 0.923).
 **Fixes:** `max_depth`, `min_samples_leaf`, `min_impurity_decrease`, **cost-complexity pruning** (`ccp_alpha`), and choosing these by cross-validation.
 
+On noisy two-class data (200 training points), a tree limited to depth 1 is too simple, depth 3 is balanced, and a tree with no limit scores 1.00 on the training points but does worse on 3,000 new points:
+
+![[dt-04-overfitting.png]]
+
 ### Limit 2 — Instability
 A small change in the data (one row) can change the first split and so the whole tree.
 **Fix:** average many trees (**Random Forest**, bagging) or build them in sequence (**gradient boosting**).
@@ -394,6 +408,10 @@ Each node picks the best question **for itself** and never looks ahead, so the f
 ### Limit 4 — Axis-aligned boundaries
 A tree can only cut parallel to the axes. A diagonal boundary needs many small steps.
 **Fix:** add a combined feature (for example the sum or ratio of two features), or use a model with oblique boundaries.
+
+Here the true boundary is the diagonal line $x + y = 1$. A tree approximates it with steps and needs more depth to get close:
+
+![[dt-05-axis-aligned.png]]
 
 ### Limit 5 — Many-valued categories
 A column like an ID gets the highest gain without being useful (see Step 10). Drop such columns, or use a gain ratio.

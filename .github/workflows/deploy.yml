@@ -2,7 +2,8 @@ name: Deploy notes website to GitHub Pages
 
 # Builds the notes with Quartz (https://quartz.jzhao.xyz) and publishes them.
 # The notes stay in the repository root, so this folder can remain a plain Obsidian folder.
-# Quartz settings live in .quartz/quartz.config.ts; the Quartz version is pinned below.
+# Quartz settings live in .quartz/quartz.config.ts; the sidebar order lives in .quartz/quartz.layout.ts;
+# the Quartz version is pinned below.
 
 on:
   push:
@@ -48,6 +49,7 @@ jobs:
             --exclude='quartz-site' --exclude='.gitignore' \
             ./ "$RUNNER_TEMP/content/"
           cp .quartz/quartz.config.ts quartz-site/quartz.config.ts
+          cp .quartz/quartz.layout.ts quartz-site/quartz.layout.ts
 
       - name: Install dependencies
         working-directory: quartz-site

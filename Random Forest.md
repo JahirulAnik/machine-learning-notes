@@ -38,6 +38,10 @@ Pruning and `max_depth` help, but there is a better idea: **do not trust one tre
 | Easily overfits | Much more stable on new data |
 | Easy to read | Hard to read (hundreds of trees) |
 
+Here is the problem and the fix on the same data (two noisy classes, 200 training points). Each of the first two trees is fully grown on a **different random sample of the rows**, and they draw very different boundaries. The forest of 100 trees votes them into one steadier boundary, which scores higher on 3,000 new points.
+
+![[rf-01-one-tree-vs-forest.png]]
+
 ### Why averaging helps (the key fact)
 
 Suppose each tree's prediction has variance $\sigma^2$, and any two trees have correlation $\rho$. The variance of the average of $T$ trees is
@@ -47,7 +51,9 @@ $$\text{Var}(\text{average}) = \rho\,\sigma^2 + \frac{(1-\rho)\,\sigma^2}{T}$$
 - The second term shrinks as we add trees.
 - The first term is a **floor** that more trees cannot remove. The only way to lower it is to make the trees **less correlated**, which means making them **different**.
 
-That is exactly what the two random tricks in this algorithm do.
+That is exactly what the two random tricks in this algorithm do. The picture shows the formula for $\sigma^2 = 1$: each curve is a different correlation $\rho$, and every curve flattens at its floor.
+
+![[rf-04-variance-floor.png]]
 
 > [!info] Type of problem
 > **Supervised learning → classification or regression.** It is an **ensemble** method: a model made of many small models. The specific recipe (bootstrap sampling plus voting) is called **bagging**, and the random feature choice is what turns bagging of trees into a random forest.
@@ -134,6 +140,10 @@ $$\left(1-\frac{1}{n}\right)^{n} \;\longrightarrow\; e^{-1} \approx 0.368$$
 
 For $n = 6$ it is $(5/6)^6 = 0.335$, and for $n = 14$ it is $0.354$. So **about one third of the rows are missing from every tree's sample**. These are the **out-of-bag (OOB) rows**, and we use them for a free test in [[#5. How good is the model? (evaluation)]].
 
+On the left, the three friends' samples from the table above (a grey box is a day that friend never drew). On the right, the chance that a row is left out for different $n$.
+
+![[rf-02-bootstrap.png]]
+
 ---
 
 ### Step 2: Random features, so every tree asks different questions
@@ -202,6 +212,8 @@ Tomorrow is **Sunny, Normal humidity, Weak wind**:
 
 $$\text{Yes} = 2,\quad \text{No} = 1 \;\Rightarrow\; \textbf{Play}\ \ (\text{confidence } 2/3)$$
 
+![[rf-03-three-friends-vote.png]]
+
 Ben was misled by his odd memory, and the other two outvoted him. For **regression**, each tree returns a number and the forest returns the **average**.
 
 > [!summary] The whole algorithm
@@ -235,6 +247,10 @@ Ben was misled by his odd memory, and the other two outvoted him. For **regressi
 $$\text{OOB accuracy} = \frac{\text{rows whose OOB prediction is correct}}{\text{rows with at least one OOB vote}}$$
 
 This is an honest test score with **no separate test set**, and it comes free with training. With $T$ trees, each row gets about $0.368\,T$ OOB votes.
+
+**Effect of the number of trees.** The chart uses scikit-learn's breast-cancer data (569 rows), averaged over 10 random train/test splits. A single tree scores 0.925. The forest reaches about 0.96 after roughly 50 trees and then stays flat, and the OOB score follows the test score closely, so it is a good free substitute for a test set.
+
+![[rf-05-more-trees.png]]
 
 **Permutation importance.** Shuffle one feature's values and see how much the score drops. A big drop means the feature matters. This is more reliable than impurity-based importance when features have many unique values.
 
@@ -416,6 +432,8 @@ Humidity_Normal     0.102
 ```
 
 `predict_proba` is the share of trees voting for each class (averaged over the trees' leaf probabilities). The importance list agrees with the single tree: **Outlook** matters most.
+
+![[rf-06-feature-importance.png]]
 
 ---
 
