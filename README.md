@@ -16,6 +16,7 @@ Every lesson answers three questions in the same order:
 | 2 | [Logistic Regression](Logistic%20Regression.md) | Classification | Turn a linear score into a probability with the sigmoid, and fit it by maximising the likelihood. |
 | 3 | [K-Nearest Neighbors](K-Nearest%20Neighbors.md) | Classification and regression | Measure the distance to every stored example, take the k nearest, and let them vote or average. |
 | 4 | [Naive Bayes](Naive%20Bayes.md) | Classification | Multiply the class prior by each feature's likelihood (Bayes' theorem plus an independence assumption), and train by counting. |
+| 5 | [Decision Tree](Decision%20Tree.md) | Classification and regression | Ask the yes/no question with the biggest impurity drop (entropy or Gini), split the data, and repeat on each branch until the groups are pure. |
 
 More algorithms will be added over time.
 

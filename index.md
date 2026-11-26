@@ -17,6 +17,7 @@ Machine learning algorithms explained **step by step**. Every lesson answers thr
 2. [[Logistic Regression]]: turn a linear score into a probability with the sigmoid, and fit it by maximising the likelihood.
 3. [[K-Nearest Neighbors]]: measure the distance to every stored example, take the k nearest, and let them vote or average.
 4. [[Naive Bayes]]: multiply the class prior by the likelihood of each feature (Bayes' theorem plus an independence assumption), and train by counting.
+5. [[Decision Tree]]: ask the yes/no question with the biggest impurity drop (entropy or Gini), split the data, and repeat on each branch until the groups are pure.
 
 More algorithms will be added over time.
 
