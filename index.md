@@ -19,6 +19,7 @@ Machine learning algorithms explained **step by step**. Every lesson answers thr
 4. [[Naive Bayes]]: multiply the class prior by the likelihood of each feature (Bayes' theorem plus an independence assumption), and train by counting.
 5. [[Decision Tree]]: ask the yes/no question with the biggest impurity drop (entropy or Gini), split the data, and repeat on each branch until the groups are pure.
 6. [[Random Forest]]: grow many decision trees on random samples of the rows and random subsets of the features, then let them vote (or average) so the odd mistakes cancel out.
+7. [[Gradient Boosting]]: build small trees one after another, each fitted to the mistakes (residuals) the earlier trees left, and add a fraction of every tree to the prediction.
 
 More algorithms will be added over time.
 

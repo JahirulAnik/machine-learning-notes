@@ -4,6 +4,7 @@ tags: [machine-learning, supervised-learning, classification, regression, ensemb
 created: 2026-11-26
 type: algorithm-note
 prev: "[[Decision Tree]]"
+next: "[[Gradient Boosting]]"
 ---
 
 # Random Forest
@@ -466,7 +467,7 @@ Humidity_Normal     0.102
 | Free test | Out-of-bag (OOB) score |
 | Strengths | Accurate, stable, no scaling, few settings |
 | Weaknesses | Hard to read, bigger and slower, needs enough data |
-| Next step | Boosting (trees built one after another, each fixing the last one's errors) |
+| Next step | [[Gradient Boosting]] (trees built one after another, each fixing the last one's errors) |
 
 ---
 
